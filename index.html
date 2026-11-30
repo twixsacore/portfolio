@@ -544,7 +544,7 @@ const TEXT = {
     stat2: ["Смонтировано", "Вертикальных видео"],
     stat3: ["Скорость", "Средний срок сдачи рилса"],
     worksTitle: "Лучшие работы",
-    cats: { all: "Все работы", reels: "Рилсы", ai: "ИИ-ролики", horizontal: "Горизонтальные ролики", events: "Мероприятия", clips: "Сниппеты / клипы" },
+    cats: { all: "Все работы", reels: "Рилсы", ai: "ИИ-ролики", horizontal: "Горизонтальные ролики", events: "Мероприятия", youtube: "Ролики для YouTube", clips: "Сниппеты / клипы" },
     views: "просм.",
     showMore: "Показать ещё",
     showLess: "Свернуть",
@@ -578,7 +578,7 @@ const TEXT = {
     stat2: ["Edited and delivered", "Vertical videos"],
     stat3: ["Turnaround", "Average reel delivery time"],
     worksTitle: "Flagship Cases",
-    cats: { all: "All Edits", reels: "Reels", ai: "AI Videos", horizontal: "Horizontal Videos", events: "Events", clips: "Snippets / Clips" },
+    cats: { all: "All Edits", reels: "Reels", ai: "AI Videos", horizontal: "Horizontal Videos", events: "Events", youtube: "YouTube Videos", clips: "Snippets / Clips" },
     views: "views",
     showMore: "Show More",
     showLess: "Show Less",
@@ -754,10 +754,10 @@ function renderGrid(animate) {
     if (!group.length) return;
     const g = document.createElement('div');
     g.className = cls;
-    if (k === 'event') {
+    if (k === 'event' || (filter === 'horizontal' && k === 'h')) {
       const heading = document.createElement('h3');
       heading.className = 'event-heading';
-      heading.textContent = t('cats').events;
+      heading.textContent = k === 'event' ? t('cats').events : t('cats').youtube;
       grid.appendChild(heading);
     }
     grid.appendChild(g);
